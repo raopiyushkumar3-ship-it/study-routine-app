@@ -1,1 +1,94 @@
-<h1>Study Routine App</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Routine App</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4ff;
+  margin: 0;
+  padding: 20px;
+  color: #222;
+}
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+h1 { color: #3156c9; text-align: center; }
+.card {
+  background: white;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #0001;
+}
+input, button {
+  padding: 12px;
+  margin: 5px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+button {
+  background: #3156c9;
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+li { padding: 9px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📚 My Study Routine</h1>
+<p style="text-align:center">Plan your day, achieve your goals!</p>
+
+<div class="card">
+<h2>📅 Add Study Schedule</h2>
+<input id="subject" placeholder="Subject name">
+<input id="time" type="time">
+<button onclick="addSchedule()">Add Subject</button>
+<ul id="schedule"></ul>
+</div>
+
+<div class="card">
+<h2>✅ Daily Goals</h2>
+<input id="goal" placeholder="Enter your study goal">
+<button onclick="addGoal()">Add Goal</button>
+<ul id="goals"></ul>
+</div>
+
+<div class="card">
+<h2>🌟 Motivation</h2>
+<p>Small steps every day lead to big success!</p>
+</div>
+</div>
+
+<script>
+function addSchedule() {
+  const subject = document.getElementById('subject');
+  const time = document.getElementById('time');
+  if (!subject.value.trim() || !time.value) return;
+  const li = document.createElement('li');
+  li.textContent = time.value + " - " + subject.value;
+  document.getElementById('schedule').appendChild(li);
+  subject.value = '';
+  time.value = '';
+}
+
+function addGoal() {
+  const goal = document.getElementById('goal');
+  if (!goal.value.trim()) return;
+  const li = document.createElement('li');
+  const check = document.createElement('input');
+  check.type = 'checkbox';
+  li.appendChild(check);
+  li.appendChild(document.createTextNode(' ' + goal.value));
+  document.getElementById('goals').appendChild(li);
+  goal.value = '';
+}
+</script>
+</body>
+</html>
